@@ -1,0 +1,27 @@
+name: My First App
+on: [push]
+
+jobs:
+  run-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        
+      - name: Setup Environment
+        run: |
+          echo "🎉 Aapka app start ho raha hai!"
+          echo "Date: $(date)"
+          echo "GitHub User: ${{ github.actor }}"
+          
+      - name: Create Output
+        run: |
+          echo "Hello World!" > output.txt
+          echo "Yeh mera pehla GitHub App hai!" >> output.txt
+          
+      - name: Show Results
+        run: |
+          echo "📁 Files created:"
+          ls -la
+          echo "📄 Output file content:"
+          cat output.txt
